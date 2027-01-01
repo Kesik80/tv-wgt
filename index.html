@@ -4,7 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WGT Generator TV</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/icons/manifest.json">
+<meta name="theme-color" content="#0b0f14">
+<!-- ловим beforeinstallprompt до загрузки install.js -->
+<script>
+window.__fzInstallEvent = null;
+window.__fzInstalled = false;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  window.__fzInstallEvent = e;
+  if (typeof window.__fzOnInstallPrompt === 'function') window.__fzOnInstallPrompt(e);
+});
+window.addEventListener('appinstalled', function () {
+  window.__fzInstalled = true;
+  if (typeof window.__fzOnInstalled === 'function') window.__fzOnInstalled();
+});
+</script>
+<script src="lib/jszip.min.js"></script>
 <script>
 window.onerror=function(m,s,l){var e=document.getElementById('status');if(e){e.className='status err';e.textContent='Ошибка JS: '+m+' (строка '+l+') — файл скопирован с повреждением';}};
 </script>
@@ -44,7 +62,7 @@ button.mini{background:none;border:1px solid var(--border);color:var(--accent);b
 .site-type-badge.general{background:rgba(143,163,179,0.15);color:#8fa3b3}
 </style>
 </head>
-<body>
+<body data-install="banner">
 <div class="wrap">
 <h1>WGT Generator <span style="font-size:12px;color:var(--muted);font-weight:400">TV Edition</span></h1>
 <p class="sub">Оборачивает сайт в Tizen-приложение (.wgt) для Samsung TV. Автоопределение типа сайта и оптимальных настроек.</p>
@@ -91,5 +109,7 @@ button.mini{background:none;border:1px solid var(--border);color:var(--accent);b
 <script src="gen.js"></script>
 <script src="build.js"></script>
 <script src="tv.js"></script>
+<script src="install.js"></script>
+<script src="console.js"></script>
 </body>
 </html>
